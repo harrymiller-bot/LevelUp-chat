@@ -12,10 +12,6 @@ components:
   name: navbar_links
   properties: {}
   type: FlowPanel
-- layout_properties: {slot: left-nav}
-  name: button_1
-  properties: {text: button_1}
-  type: Button
 container:
   properties: {html: '@theme:standard-page.html'}
   type: HtmlTemplate
