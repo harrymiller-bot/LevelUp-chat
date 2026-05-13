@@ -1,0 +1,7 @@
+components:
+- layout_properties: {grid_position: 'NWLDWR,ZRWEUE'}
+  name: label_1
+  properties: {text: Find people}
+  type: Label
+container: {type: ColumnPanel}
+is_package: true
