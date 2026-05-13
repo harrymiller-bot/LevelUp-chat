@@ -25,6 +25,10 @@ components:
   properties: {text: Home}
   type: Label
 - components:
+  - layout_properties: {grid_position: 'SDSNUP,ZNTYDW'}
+    name: Home
+    properties: {icon: 'fa:home', text: Home}
+    type: Link
   - layout_properties: {grid_position: 'WGOALI,XFCLZU'}
     name: Chat
     properties: {icon: 'fa:stack-exchange', text: Chat}
