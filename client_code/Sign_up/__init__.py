@@ -1,5 +1,9 @@
 from ._anvil_designer import Sign_upTemplate
 from anvil import *
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
+import anvil.users
 
 
 class Sign_up(Sign_upTemplate):

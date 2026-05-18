@@ -45,11 +45,7 @@ components:
   name: column_panel_1
   properties: {}
   type: ColumnPanel
-- components:
-  - layout_properties: {grid_position: 'CQEHXD,MHMJMX'}
-    name: label_2
-    properties: {text: Home}
-    type: Label
+- components: []
   layout_properties: {slot: default}
   name: content_panel
   properties: {}
