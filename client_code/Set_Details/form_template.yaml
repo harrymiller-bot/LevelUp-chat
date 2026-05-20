@@ -1,0 +1,41 @@
+components:
+- layout_properties: {grid_position: 'IJOZPE,ZSQRPT'}
+  name: headline_1
+  properties: {align: center, icon: 'fa:edit', role: headline, text: Set Details}
+  type: Label
+- components:
+  - components:
+    - layout_properties: {grid_position: 'GQLDAX,BQRHBJ CFPUKY,ASJUMR'}
+      name: label_1
+      properties: {font_size: 17, text: First name}
+      type: Label
+    - layout_properties: {grid_position: 'GQLDAX,BQRHBJ XRZTCE,IUNUHU'}
+      name: label_2
+      properties: {font_size: 17, text: Last name}
+      type: Label
+    - layout_properties: {grid_position: 'GQLDAX,VSTIEW MPRKTQ,PHZHEK'}
+      name: text_box_first_name
+      properties: {font_size: 17, placeholder: Enter first name}
+      type: TextBox
+    - layout_properties: {grid_position: 'GQLDAX,VSTIEW MMXVXV,JVXZWM'}
+      name: text_box_last_name
+      properties: {font_size: 17, placeholder: Enter last name}
+      type: TextBox
+    layout_properties: {grid_position: 'VFTTIC,VMEMNQ'}
+    name: column_panel_1
+    properties: {}
+    type: ColumnPanel
+  layout_properties: {grid_position: 'XLXPHQ,HZUNQX'}
+  name: card_1
+  properties: {role: card}
+  type: ColumnPanel
+- layout_properties: {grid_position: 'MLTRIH,AOLKQA', row_background: ''}
+  name: label_error
+  properties: {align: center, font_size: 17, icon: 'fa:warning', text: '', visible: false}
+  type: Label
+- layout_properties: {grid_position: 'YUPIHA,KLITNC'}
+  name: button_save
+  properties: {align: right, icon: 'fa:save', text: Save Details}
+  type: Button
+container: {type: ColumnPanel}
+is_package: true
