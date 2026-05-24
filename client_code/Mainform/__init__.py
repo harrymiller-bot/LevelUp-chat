@@ -11,6 +11,7 @@ from ..Find_people import Find_people
 from ..Account import Account
 from ..Home_page import Home_page
 from ..Set_Details import Set_Details
+from ..AddComponent import AddComponent
 
 
 
@@ -21,6 +22,19 @@ class Mainform(MainformTemplate):
     self.set_active_link()
     
     # Any code you write here will run before the form opens.
+    self.switch_component("home")
+  def switch_component(self, state):
+    # set state
+    if state == "home":
+      cmpt = Home_page()
+    elif state == "account":
+      cmpt = Account()
+    elif state == "add":
+      cmpt = AddComponent()
+    elif state == "details":
+      cmpt = Set_Details()
+    self.content_panel.clear()
+    self.content_panel.add_component(cmpt)
   def set_active_link(self):
     self.Sign_up.visible = not anvil.users.get_user()
     self.Login.visible = not anvil.users.get_user()
@@ -47,9 +61,7 @@ class Mainform(MainformTemplate):
   @handle("Account", "click")
   def Account_click(self, **event_args):
     self.content_panel.clear()
-    self.content_panel.add_component(AccountComponent())
-    self.label_title.text = self.breadcrumb_stem + " - Account"
-    self.set_active_link(("account"))
+    self.content_panel.add_component(Account())
 
   @handle("Logout", "click")
   def Logout_click(self, **event_args):
