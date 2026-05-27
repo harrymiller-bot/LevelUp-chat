@@ -11,7 +11,7 @@ from ..Find_people import Find_people
 from ..Account import Account
 from ..Home_page import Home_page
 from ..Set_Details import Set_Details
-from ..AddComponent import AddComponent
+
 
 
 
@@ -19,7 +19,6 @@ class Mainform(MainformTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    self.set_active_link()
     
     # Any code you write here will run before the form opens.
     self.switch_component("home")
@@ -29,17 +28,20 @@ class Mainform(MainformTemplate):
       cmpt = Home_page()
     elif state == "account":
       cmpt = Account()
-    elif state == "add":
-      cmpt = AddComponent()
     elif state == "details":
       cmpt = Set_Details()
+
+    # execution
     self.content_panel.clear()
     self.content_panel.add_component(cmpt)
-  def set_active_link(self):
+    self.set_active_link(state)
+      
+  def set_active_link(self, state):
     self.Sign_up.visible = not anvil.users.get_user()
     self.Login.visible = not anvil.users.get_user()
     self.Account.visible = anvil.users.get_user()
     self.Logout.visible = anvil.users.get_user()
+
 
 
 
@@ -88,3 +90,4 @@ class Mainform(MainformTemplate):
   def Home_click(self, **event_args):
     self.content_panel.clear()
     self.content_panel.add_component(Home_page())
+

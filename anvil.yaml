@@ -1,5 +1,24 @@
 allow_embedding: false
 db_schema:
+  chat:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: Time_Of_Chat
+      type: datetime
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: Message
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      client_hidden: false
+      name: Sender
+      target: users
+      type: link_single
+    indexes: []
+    server: full
+    title: Chat
   users:
     client: none
     columns:

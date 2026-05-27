@@ -5,7 +5,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.users
-
+from ..Set_Details import Set_Details
 
 class Account(AccountTemplate):
   def __init__(self, **properties):
