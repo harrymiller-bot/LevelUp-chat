@@ -3,9 +3,10 @@ from anvil import *
 import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
-from anvil.tables import app_tables
 import anvil.users
 from ..Account import Account
+from anvil.tables import app_tables
+
 
 
 class Set_Details(Set_DetailsTemplate):
