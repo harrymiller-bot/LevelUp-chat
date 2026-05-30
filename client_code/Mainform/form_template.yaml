@@ -37,7 +37,8 @@ components:
     name: Find_people
     properties: {icon: 'fa:search', text: Find people}
     type: Link
-  - layout_properties: {grid_position: 'EUDMSR,OKSSRL'}
+  - data_bindings: []
+    layout_properties: {grid_position: 'EUDMSR,OKSSRL'}
     name: Incoming_requests
     properties: {icon: 'fa:bell', text: Incoming requests}
     type: Link

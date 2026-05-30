@@ -12,38 +12,36 @@ from ..Account import Account
 from ..Home_page import Home_page
 from ..Set_Details import Set_Details
 
-
-
-
 class Mainform(MainformTemplate):
   def __init__(self, **properties):
-    # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    
-    # Any code you write here will run before the form opens.
+    self.current_state = "home"
     self.switch_component("home")
+
   def switch_component(self, state):
-    # set state
+    self.current_state = state
     if state == "home":
       cmpt = Home_page()
     elif state == "account":
       cmpt = Account()
     elif state == "details":
       cmpt = Set_Details()
-
-    # execution
     self.content_panel.clear()
     self.content_panel.add_component(cmpt)
-    self.set_active_link(state)
-      
-  def set_active_link(self, state):
+    self.set_active_link()
+
+  def set_active_link(self):
+    on_details = self.current_state == "details"
     self.Sign_up.visible = not anvil.users.get_user()
     self.Login.visible = not anvil.users.get_user()
     self.Account.visible = anvil.users.get_user()
     self.Logout.visible = anvil.users.get_user()
-
-
-
+    
+    self.Chat.visible = anvil.users.get_user() and not on_details
+    self.Find_people.visible = anvil.users.get_user() and not on_details
+    self.Incoming_requests.visible = anvil.users.get_user() and not on_details
+    self.Account.visible = anvil.users.get_user() and not on_details
+    self.Home.visible = not on_details
 
   @handle("Chat", "click")
   def Chat_click(self, **event_args):
@@ -53,12 +51,12 @@ class Mainform(MainformTemplate):
   @handle("Find_people", "click")
   def Find_people_click(self, **event_args):
     self.content_panel.clear()
-    self.content_panel.add_component(Find_people())    
+    self.content_panel.add_component(Find_people())
 
   @handle("Incoming_requests", "click")
   def Incoming_requests_click(self, **event_args):
     self.content_panel.clear()
-    self.content_panel.add_component(Incoming_requests())  
+    self.content_panel.add_component(Incoming_requests())
 
   @handle("Account", "click")
   def Account_click(self, **event_args):
@@ -82,12 +80,9 @@ class Mainform(MainformTemplate):
   @handle("Sign_up", "click")
   def Sign_up_click(self, **event_args):
     anvil.users.signup_with_form(allow_cancel=True)
-    self.content_panel.clear()
-    self.content_panel.add_component(Set_Details())
-    self.set_active_link()
+    self.switch_component("details")
 
   @handle("Home", "click")
   def Home_click(self, **event_args):
     self.content_panel.clear()
     self.content_panel.add_component(Home_page())
-
