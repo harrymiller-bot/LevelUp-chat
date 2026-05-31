@@ -1,7 +1,7 @@
 components:
 - layout_properties: {grid_position: 'SUZCZZ,HIVNJU'}
   name: headline_1
-  properties: {align: center, role: headline, text: Account}
+  properties: {align: center, font_size: 25, role: headline, text: Account}
   type: Label
 - components:
   - components:

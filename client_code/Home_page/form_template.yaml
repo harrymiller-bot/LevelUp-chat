@@ -1,7 +1,7 @@
 components:
 - layout_properties: {grid_position: 'CNANFX,OBOEGE'}
   name: label_1
-  properties: {text: Home page}
+  properties: {align: center, font_size: 25, icon: 'fa:home', text: Home page}
   type: Label
 container: {type: ColumnPanel}
 is_package: true
