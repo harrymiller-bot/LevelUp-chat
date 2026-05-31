@@ -9,7 +9,7 @@ import anvil.users
 class Home_page(Home_pageTemplate):
   def __init__(self, **properties):
     super().__init__(**properties)
-    self.set_active_link()  # 👈 Call it so it runs when the form opens
+    self.set_active_link()
 
   def set_active_link(self):
     logged_in = anvil.users.get_user() is not None
