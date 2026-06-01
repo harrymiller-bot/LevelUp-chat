@@ -16,6 +16,11 @@ db_schema:
       name: Sender
       target: users
       type: link_single
+    - admin_ui: {order: 3, width: 200}
+      client_hidden: false
+      name: Receiver
+      target: users
+      type: link_single
     indexes: []
     server: full
     title: Chat
