@@ -11,5 +11,8 @@ class Messages(MessagesTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     super().__init__(**properties)
-
+    user = anvil.users.get_user()
     # Any code you write here will run before the form opens.
+    self.Message.text = self.item['Message']
+    self.Sender.text = user['first_name']
+    self.Date.text = self.item['Time_Of_Chat'].strftime('%d/%m/%Y')

@@ -7,5 +7,13 @@ components:
   name: repeating_panel_1
   properties: {item_template: Chat.Messages}
   type: RepeatingPanel
+- layout_properties: {grid_position: 'HHPOJO,VODSAK'}
+  name: Chat_box
+  properties: {placeholder: Text}
+  type: TextArea
+- layout_properties: {grid_position: 'OUKANM,BKNQKD'}
+  name: Send
+  properties: {foreground: '', role: primary-color, text: Send}
+  type: Button
 container: {type: ColumnPanel}
 is_package: true

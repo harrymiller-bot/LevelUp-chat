@@ -15,4 +15,5 @@ unique_ids:
   modules: {}
   scripts: {}
   server_modules:
+    Chat_service: '1780288741931752112527638.7056'
     user_service: '1779236740216829623016654.8369'
