@@ -6,8 +6,24 @@ import anvil.server
 import datetime
 
 @anvil.server.callable
-def get_users():
-  return app_tables.users.search()
+def find_user(name):
+  results = list(app_tables.users.search(first_name=name))
+  if results:
+    return results[0]
+  return None
+
+@anvil.server.callable
+def save_contact(contact):
+  user = anvil.users.get_user()
+  existing = app_tables.contacts.get(User=user, Contact=contact)
+  if not existing:
+    app_tables.contacts.add_row(User=user, Contact=contact)
+
+@anvil.server.callable
+def get_contacts():
+  user = anvil.users.get_user()
+  rows = app_tables.contacts.search(User=user)
+  return [row['Contact'] for row in rows]
 
 @anvil.server.callable
 def add_chat(Message, Receiver):

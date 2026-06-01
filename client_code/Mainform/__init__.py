@@ -6,8 +6,6 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.users
 from ..Chat import Chat
-from ..Incoming_requests import Incoming_requests
-from ..Find_people import Find_people
 from ..Account import Account
 from ..Home_page import Home_page
 from ..Set_Details import Set_Details
@@ -38,8 +36,6 @@ class Mainform(MainformTemplate):
     self.Logout.visible = anvil.users.get_user()
     
     self.Chat.visible = anvil.users.get_user() and not on_details
-    self.Find_people.visible = anvil.users.get_user() and not on_details
-    self.Incoming_requests.visible = anvil.users.get_user() and not on_details
     self.Account.visible = anvil.users.get_user() and not on_details
     self.Home.visible = not on_details
 
@@ -47,16 +43,6 @@ class Mainform(MainformTemplate):
   def Chat_click(self, **event_args):
     self.content_panel.clear()
     self.content_panel.add_component(Chat())
-
-  @handle("Find_people", "click")
-  def Find_people_click(self, **event_args):
-    self.content_panel.clear()
-    self.content_panel.add_component(Find_people())
-
-  @handle("Incoming_requests", "click")
-  def Incoming_requests_click(self, **event_args):
-    self.content_panel.clear()
-    self.content_panel.add_component(Incoming_requests())
 
   @handle("Account", "click")
   def Account_click(self, **event_args):

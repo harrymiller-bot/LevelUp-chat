@@ -10,26 +10,37 @@ import datetime
 class Chat(ChatTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
-    self.load_users()
+    self.added_users = []
+    self.User_selector.items = []
     self.Send.set_event_handler('click', self.Send_click)
     self.User_selector.set_event_handler('change', self.User_selector_change)
+    self.search_button.set_event_handler('click', self.search_button_click)
 
-  def load_users(self):
-    users = anvil.server.call('get_users')
+  def search_button_click(self, **event_args):
+    name = self.First_Name_search.text.strip()
+    if not name:
+      return
+    result = anvil.server.call('find_user', name)
+    if not result:
+      return
     current_user = anvil.users.get_user()
-    self.User_selector.items = [
-      (u['first_name'], u) for u in users if u != current_user
-    ]
-    if self.User_selector.items:
-      self.User_selector.selected_value = self.User_selector.items[0][1]
+    if result == current_user:
+      return
+    if any(u == result for u in self.added_users):
+      self.User_selector.selected_value = result
       self.load_chat()
+      return
+    self.added_users.append(result)
+    self.User_selector.items = [(u['first_name'], u) for u in self.added_users]
+    self.User_selector.selected_value = result
+    self.First_Name_search.text = ""
+    self.load_chat()
 
   def load_chat(self):
     receiver = self.User_selector.selected_value
     if receiver:
       self.repeating_panel_1.items = anvil.server.call('get_chat', receiver)
 
-  @handle("User_selector", "change")
   def User_selector_change(self, **event_args):
     self.load_chat()
 
@@ -39,9 +50,4 @@ class Chat(ChatTemplate):
     if message and receiver:
       anvil.server.call('add_chat', message, receiver)
       self.load_chat()
-      self.Chat_box.text = ''
-
-  @handle("search_button", "click")
-  def search_button_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    pass  # Write Code Here
+      self.Chat_box.text = ""
