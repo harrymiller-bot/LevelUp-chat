@@ -24,6 +24,22 @@ db_schema:
     indexes: []
     server: full
     title: Chat
+  contacts:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: User
+      target: users
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: Contact
+      target: users
+      type: link_single
+    indexes: []
+    server: full
+    title: contacts
   users:
     client: none
     columns:

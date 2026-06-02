@@ -15,6 +15,15 @@ class Chat(ChatTemplate):
     self.Send.set_event_handler('click', self.Send_click)
     self.User_selector.set_event_handler('change', self.User_selector_change)
     self.search_button.set_event_handler('click', self.search_button_click)
+    self.load_contacts()
+
+  def load_contacts(self):
+    contacts = anvil.server.call('get_contacts')
+    self.added_users = list(contacts)
+    self.User_selector.items = [(u['first_name'], u) for u in self.added_users]
+    if self.User_selector.items:
+      self.User_selector.selected_value = self.User_selector.items[0][1]
+      self.load_chat()
 
   def search_button_click(self, **event_args):
     name = self.First_Name_search.text.strip()
@@ -22,11 +31,14 @@ class Chat(ChatTemplate):
       return
     result = anvil.server.call('find_user', name)
     if not result:
+      alert('No user found with that name.')
       return
     current_user = anvil.users.get_user()
     if result == current_user:
+      alert('You cannot add yourself.')
       return
     if any(u == result for u in self.added_users):
+      alert('This user is already in your list.')
       self.User_selector.selected_value = result
       self.load_chat()
       return
@@ -34,6 +46,7 @@ class Chat(ChatTemplate):
     self.User_selector.items = [(u['first_name'], u) for u in self.added_users]
     self.User_selector.selected_value = result
     self.First_Name_search.text = ""
+    anvil.server.call('save_contact', result)
     self.load_chat()
 
   def load_chat(self):
