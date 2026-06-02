@@ -86,7 +86,7 @@ db_schema:
     indexes: []
     server: full
     title: Users
-name: ''
+name: LevelUp Chat
 package_name: Assignment
 runtime_options:
   client_version: '3'
